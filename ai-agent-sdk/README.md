@@ -2,7 +2,7 @@
 
 TypeScript-first SDK for eGain's AI Agent platform with WebSocket communication, automatic reconnection, and comprehensive message handling.
 
-**Current release:** v0.6.0
+**Current release:** v0.6.1
 
 [![npm version](https://img.shields.io/npm/v/@egain/ai-agent-sdk.svg)](https://www.npmjs.com/package/@egain/ai-agent-sdk)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-blue.svg)](https://www.typescriptlang.org/)
@@ -34,11 +34,13 @@ The sample below uses the **pre-auth** option, where your server obtains an acce
 
 ### [Generating An Access Token using PKCE Flow](https://apidev.egain.com/developer-portal/guides/authentication/pkce-flow)
 
-**Required scopes:**
+**Required scopes (PKCE / pre-auth):**
 
 - `core.aiservices.read`
 - `knowledge.portalmgr.manage`
 - `core.customermgr.read` _(required for AI Agent for Customer Self Service only)_
+
+For **anonymous** sessions (no `auth` config or `auth: { type: "anonymous" }`), the SDK-managed client-credentials token requests `knowledge.portalmgr.read` instead of `manage`. Host `scopes`, agent `extraScopes`, and platform `addCustomAuthScopes` can still add other scopes.
 
 ### Sample Code
 
@@ -116,7 +118,7 @@ Published docs and TypeDoc on the site below describe the **current release** (v
 // Pre-Auth (API Key / Token)
 auth: { type: "pre-auth", accessToken: "your-access-token" }
 
-// Anonymous
+// Anonymous (SDK defaults include knowledge.portalmgr.read)
 auth: { type: "anonymous" }
 
 // PKCE (Browser OAuth)

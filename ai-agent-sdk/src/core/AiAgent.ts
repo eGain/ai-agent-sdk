@@ -813,15 +813,17 @@ export class AiAgent extends EventEmitter<AgentEvents> {
    * AuthenticationService.initialize, the anonymous re-scope and HookContract.getAuthScopes.
    * Host-supplied scopes ({@link hostSuppliedAuthScopes}) pass through untouched. Otherwise the
    * SDK manages the list: the platform connector's `addCustomAuthScopes` result if it ran, else
-   * the defaults for the agent's user type, with the agent's `extraScopes` (agent details)
-   * appended last, deduplicated.
+   * the defaults for the agent's user type (read for anonymous, manage for PKCE), with the agent's
+   * `extraScopes` (agent details) appended last, deduplicated.
    */
   private getAuthScopesForFlow(): string[] {
     const hostSupplied = this.hostSuppliedAuthScopes();
     if (hostSupplied) {
       return hostSupplied;
     }
-    const base = this.platformAuthScopes ?? buildDefaultAuthScopes(this.agentDetails?.userType);
+    const base =
+      this.platformAuthScopes ??
+      buildDefaultAuthScopes(this.agentDetails?.userType, Boolean(this.agentDetails?.isAuthenticated));
     return mergeAgentExtraScopes(base, this.agentDetails);
   }
 
@@ -1168,7 +1170,10 @@ export class AiAgent extends EventEmitter<AgentEvents> {
     // Host-supplied scopes (PKCE config / initParams.scopes) are used exactly as given, so the
     // connector only gets to augment the SDK-managed list, seeded with the defaults.
     if (this.platformComponentService.addCustomAuthScopes && !this.hostSuppliedAuthScopes()) {
-      const currentScopes = buildDefaultAuthScopes(this.agentDetails?.userType);
+      const currentScopes = buildDefaultAuthScopes(
+        this.agentDetails?.userType,
+        Boolean(this.agentDetails?.isAuthenticated),
+      );
       const augmentedScopes = await this.platformComponentService.addCustomAuthScopes(currentScopes);
       this.logger.debug("augmentedScopes from addCustomAuthScopes", augmentedScopes);
       if (augmentedScopes && Array.isArray(augmentedScopes)) {

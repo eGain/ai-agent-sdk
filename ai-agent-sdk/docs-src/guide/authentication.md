@@ -187,9 +187,9 @@ Scope resolution, first match wins:
 
 1. Host `PKCEAuthConfig.scopes` (authenticated agents) — used as-is; the config is never modified.
 2. `initParams.scopes` — used as-is. Also fills a host `PKCEAuthConfig` that has no `scopes`.
-3. SDK-managed: platform `addCustomAuthScopes(defaults)` result if the connector provides it, else the defaults for the agent's user type (`knowledge.portalmgr.manage`, `core.aiservices.read`, plus `core.customermgr.read` for customers); the agent's `extraScopes` are appended last.
+3. SDK-managed: platform `addCustomAuthScopes(defaults)` result if the connector provides it, else the defaults for the agent's user type (`core.aiservices.read`, plus `core.customermgr.read` for customers, and `knowledge.portalmgr.manage` for PKCE or `knowledge.portalmgr.read` for anonymous); the agent's `extraScopes` are appended last.
 
-The anonymous client-credentials token follows the same resolution, except that MSAL-qualified host PKCE scopes never apply to it.
+The anonymous client-credentials token follows the same resolution (with the read portal scope), except that MSAL-qualified host PKCE scopes never apply to it.
 
 ### `PKCEAuthConfig` extras
 

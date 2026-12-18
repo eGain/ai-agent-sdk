@@ -1,4 +1,4 @@
-[@egain/ai-agent-sdk API Reference - v0.6.0](../README.md) / AuthenticationService
+[@egain/ai-agent-sdk API Reference - v0.6.1](../README.md) / AuthenticationService
 
 # Class: AuthenticationService
 
@@ -101,7 +101,7 @@ Get the domain for authentication
 
 #### Defined in
 
-[core/auth/AuthenticationService.ts:359](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/auth/AuthenticationService.ts#L359)
+[core/auth/AuthenticationService.ts:360](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/auth/AuthenticationService.ts#L360)
 
 ___
 
@@ -121,7 +121,7 @@ Authenticate using the selected strategy
 
 #### Defined in
 
-[core/auth/AuthenticationService.ts:366](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/auth/AuthenticationService.ts#L366)
+[core/auth/AuthenticationService.ts:367](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/auth/AuthenticationService.ts#L367)
 
 ___
 
@@ -141,7 +141,7 @@ Get the authentication token from the selected strategy
 
 #### Defined in
 
-[core/auth/AuthenticationService.ts:381](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/auth/AuthenticationService.ts#L381)
+[core/auth/AuthenticationService.ts:382](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/auth/AuthenticationService.ts#L382)
 
 ___
 
@@ -158,7 +158,7 @@ Used by platform connectors that expect a sync token (cc-widget parity).
 
 #### Defined in
 
-[core/auth/AuthenticationService.ts:397](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/auth/AuthenticationService.ts#L397)
+[core/auth/AuthenticationService.ts:398](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/auth/AuthenticationService.ts#L398)
 
 ___
 
@@ -180,7 +180,7 @@ has no `logout()` (anonymous, pre-auth, client-credentials).
 
 #### Defined in
 
-[core/auth/AuthenticationService.ts:406](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/auth/AuthenticationService.ts#L406)
+[core/auth/AuthenticationService.ts:407](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/auth/AuthenticationService.ts#L407)
 
 ___
 
@@ -200,7 +200,7 @@ Cleanup resources from the selected strategy
 
 #### Defined in
 
-[core/auth/AuthenticationService.ts:416](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/auth/AuthenticationService.ts#L416)
+[core/auth/AuthenticationService.ts:417](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/auth/AuthenticationService.ts#L417)
 
 ___
 
@@ -216,7 +216,7 @@ Get the current authentication type
 
 #### Defined in
 
-[core/auth/AuthenticationService.ts:429](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/auth/AuthenticationService.ts#L429)
+[core/auth/AuthenticationService.ts:430](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/auth/AuthenticationService.ts#L430)
 
 ___
 
@@ -232,7 +232,7 @@ Check if the service is initialized
 
 #### Defined in
 
-[core/auth/AuthenticationService.ts:436](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/auth/AuthenticationService.ts#L436)
+[core/auth/AuthenticationService.ts:437](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/auth/AuthenticationService.ts#L437)
 
 ___
 
@@ -250,7 +250,7 @@ The underlying AuthStrategy instance
 
 #### Defined in
 
-[core/auth/AuthenticationService.ts:444](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/auth/AuthenticationService.ts#L444)
+[core/auth/AuthenticationService.ts:445](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/auth/AuthenticationService.ts#L445)
 
 ___
 
@@ -268,7 +268,7 @@ True if the current strategy is anonymous, false otherwise
 
 #### Defined in
 
-[core/auth/AuthenticationService.ts:452](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/auth/AuthenticationService.ts#L452)
+[core/auth/AuthenticationService.ts:453](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/auth/AuthenticationService.ts#L453)
 
 ___
 
@@ -286,7 +286,7 @@ True if the current strategy is PKCE, false otherwise
 
 #### Defined in
 
-[core/auth/AuthenticationService.ts:460](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/auth/AuthenticationService.ts#L460)
+[core/auth/AuthenticationService.ts:461](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/auth/AuthenticationService.ts#L461)
 
 ___
 
@@ -313,7 +313,7 @@ AuthError if the underlying strategy doesn't support token updates
 
 #### Defined in
 
-[core/auth/AuthenticationService.ts:470](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/auth/AuthenticationService.ts#L470)
+[core/auth/AuthenticationService.ts:471](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/auth/AuthenticationService.ts#L471)
 
 ___
 
@@ -336,7 +336,7 @@ Only supported for PreAuthStrategy
 
 #### Defined in
 
-[core/auth/AuthenticationService.ts:491](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/auth/AuthenticationService.ts#L491)
+[core/auth/AuthenticationService.ts:492](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/auth/AuthenticationService.ts#L492)
 
 ___
 
@@ -366,7 +366,7 @@ agent that stays on the anonymous strategy. Strategies that do not implement `up
 
 #### Defined in
 
-[core/auth/AuthenticationService.ts:514](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/auth/AuthenticationService.ts#L514)
+[core/auth/AuthenticationService.ts:515](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/auth/AuthenticationService.ts#L515)
 
 ___
 
@@ -392,4 +392,4 @@ True if strategy was switched, false if it was already PKCE or not anonymous
 
 #### Defined in
 
-[core/auth/AuthenticationService.ts:530](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/auth/AuthenticationService.ts#L530)
+[core/auth/AuthenticationService.ts:531](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/auth/AuthenticationService.ts#L531)

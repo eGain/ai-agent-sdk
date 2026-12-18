@@ -8,13 +8,26 @@ import {
 
 describe('AgentDetailsTypes', () => {
   describe('buildDefaultAuthScopes', () => {
-    it('returns the agent defaults', () => {
-      expect(buildDefaultAuthScopes('agent')).toEqual(['knowledge.portalmgr.manage', 'core.aiservices.read']);
-      expect(buildDefaultAuthScopes()).toEqual(['knowledge.portalmgr.manage', 'core.aiservices.read']);
+    it('returns anonymous (read) agent defaults by default', () => {
+      expect(buildDefaultAuthScopes('agent')).toEqual(['knowledge.portalmgr.read', 'core.aiservices.read']);
+      expect(buildDefaultAuthScopes()).toEqual(['knowledge.portalmgr.read', 'core.aiservices.read']);
     });
 
-    it('adds core.customermgr.read for customers', () => {
+    it('returns PKCE (manage) agent defaults when authenticated', () => {
+      expect(buildDefaultAuthScopes('agent', true)).toEqual(['knowledge.portalmgr.manage', 'core.aiservices.read']);
+      expect(buildDefaultAuthScopes(undefined, true)).toEqual(['knowledge.portalmgr.manage', 'core.aiservices.read']);
+    });
+
+    it('adds core.customermgr.read for customers (anonymous)', () => {
       expect(buildDefaultAuthScopes('customer')).toEqual([
+        'knowledge.portalmgr.read',
+        'core.aiservices.read',
+        'core.customermgr.read',
+      ]);
+    });
+
+    it('adds core.customermgr.read for customers (authenticated)', () => {
+      expect(buildDefaultAuthScopes('customer', true)).toEqual([
         'knowledge.portalmgr.manage',
         'core.aiservices.read',
         'core.customermgr.read',

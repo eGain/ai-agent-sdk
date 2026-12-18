@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-15
+
+### Changed
+
+- **Anonymous token portal scope** — SDK-managed anonymous client-credentials tokens now request `knowledge.portalmgr.read` instead of `knowledge.portalmgr.manage`. PKCE and other authenticated flows still default to `manage`. `buildDefaultAuthScopes(userType, authenticated)` takes an optional second argument (`authenticated` defaults to `false`).
+
+### Documentation
+
+- [Authentication](./guide/authentication.md) — scope resolution documents read vs manage for anonymous vs PKCE.
+
 ## [0.6.0] - 2026-11-19
 
 ### Added

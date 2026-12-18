@@ -89,7 +89,7 @@ describe('AuthenticationService', () => {
 
       expect(mockStrategy.initialize).toHaveBeenCalledWith(
         expect.objectContaining({
-          scopes: ['knowledge.portalmgr.manage', 'core.aiservices.read'],
+          scopes: ['knowledge.portalmgr.read', 'core.aiservices.read'],
         })
       );
     });
@@ -110,7 +110,7 @@ describe('AuthenticationService', () => {
 
       expect(mockStrategy.initialize).toHaveBeenCalledWith(
         expect.objectContaining({
-          scopes: ['knowledge.portalmgr.manage', 'core.aiservices.read', 'core.customermgr.read'],
+          scopes: ['knowledge.portalmgr.read', 'core.aiservices.read', 'core.customermgr.read'],
         })
       );
     });
@@ -152,7 +152,7 @@ describe('AuthenticationService', () => {
 
       expect(mockStrategy.initialize).toHaveBeenCalledWith(
         expect.objectContaining({
-          scopes: ['knowledge.portalmgr.manage', 'core.aiservices.read'],
+          scopes: ['knowledge.portalmgr.read', 'core.aiservices.read'],
         })
       );
     });
@@ -176,7 +176,7 @@ describe('AuthenticationService', () => {
       expect(mockStrategy.initialize).toHaveBeenCalledWith(
         expect.objectContaining({
           deploymentInfo,
-          scopes: ['knowledge.portalmgr.manage', 'core.aiservices.read'],
+          scopes: ['knowledge.portalmgr.read', 'core.aiservices.read'],
         })
       );
     });

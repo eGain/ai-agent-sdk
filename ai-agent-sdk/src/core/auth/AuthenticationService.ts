@@ -338,8 +338,9 @@ export class AuthenticationService implements AuthStrategy {
 
     this.logger.debug('Initializing AuthenticationService', { authenticationType: this.authenticationType });
     
-    // Build scopes: default scopes + core.customermgr.read for customer userType
-    const scopes: string[] = options?.scopes ?? buildDefaultAuthScopes(options?.userType);
+    const scopes: string[] =
+      options?.scopes ??
+      buildDefaultAuthScopes(options?.userType, this.authenticationType !== 'anonymous');
 
     const deploymentInfo = options?.deploymentInfo;
     // Use stored postAuthentication if no new one provided

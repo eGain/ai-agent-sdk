@@ -882,7 +882,7 @@ describe('AiAgent', () => {
 
         expect(updateScopesSpy).toHaveBeenCalledTimes(1);
         expect(updateScopesSpy).toHaveBeenCalledWith(
-          ['knowledge.portalmgr.manage', 'core.aiservices.read', 'core.customermgr.read', 'custom.scope'],
+          ['knowledge.portalmgr.read', 'core.aiservices.read', 'core.customermgr.read', 'custom.scope'],
           expect.objectContaining({ tenantId: 'tenant-123' }),
         );
         expect(updateScopesSpy.mock.invocationCallOrder[0]).toBeLessThan(getSessionIdSpy.mock.invocationCallOrder[0]);
@@ -899,7 +899,7 @@ describe('AiAgent', () => {
         // Same list the strategy already holds, so the scope-fingerprinted cache serves the
         // existing token and no second token request is made (AnonymousAuthStrategy tests).
         expect(updateScopesSpy).toHaveBeenCalledWith(
-          ['knowledge.portalmgr.manage', 'core.aiservices.read'],
+          ['knowledge.portalmgr.read', 'core.aiservices.read'],
           expect.any(Object),
         );
       });
@@ -912,7 +912,7 @@ describe('AiAgent', () => {
         await agent.initialize();
 
         expect(updateScopesSpy).toHaveBeenCalledWith(
-          ['knowledge.portalmgr.manage', 'core.aiservices.read', 'core.customermgr.read'],
+          ['knowledge.portalmgr.read', 'core.aiservices.read', 'core.customermgr.read'],
           expect.any(Object),
         );
       });
@@ -937,7 +937,7 @@ describe('AiAgent', () => {
         (agent as any).agentDetails = { userType: 'agent', extraScopes: ['custom.scope'] };
 
         expect((agent as any).getAuthScopesForFlow()).toEqual([
-          'knowledge.portalmgr.manage',
+          'knowledge.portalmgr.read',
           'core.aiservices.read',
           'custom.scope',
         ]);

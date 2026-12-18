@@ -1,4 +1,4 @@
-[@egain/ai-agent-sdk API Reference - v0.6.0](../README.md) / AiAgent
+[@egain/ai-agent-sdk API Reference - v0.6.1](../README.md) / AiAgent
 
 # Class: AiAgent
 
@@ -167,7 +167,7 @@ await agent.connect();
 
 #### Defined in
 
-[core/AiAgent.ts:848](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L848)
+[core/AiAgent.ts:850](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L850)
 
 ___
 
@@ -190,7 +190,7 @@ No-op when masking is inactive (see `agentDetails.enableDataMasking` and platfor
 
 #### Defined in
 
-[core/AiAgent.ts:1356](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L1356)
+[core/AiAgent.ts:1361](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L1361)
 
 ___
 
@@ -211,7 +211,7 @@ Promise resolving to the agent details
 
 #### Defined in
 
-[core/AiAgent.ts:1484](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L1484)
+[core/AiAgent.ts:1489](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L1489)
 
 ___
 
@@ -231,7 +231,7 @@ Promise resolving to the deployment information
 
 #### Defined in
 
-[core/AiAgent.ts:1533](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L1533)
+[core/AiAgent.ts:1538](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L1538)
 
 ___
 
@@ -260,7 +260,7 @@ if (agent.getIsInitialized()) {
 
 #### Defined in
 
-[core/AiAgent.ts:1740](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L1740)
+[core/AiAgent.ts:1745](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L1745)
 
 ___
 
@@ -295,7 +295,7 @@ if (state === ConnectionState.CONNECTED) {
 
 #### Defined in
 
-[core/AiAgent.ts:1760](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L1760)
+[core/AiAgent.ts:1765](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L1765)
 
 ___
 
@@ -323,7 +323,7 @@ if (agent.isConnected()) {
 
 #### Defined in
 
-[core/AiAgent.ts:1783](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L1783)
+[core/AiAgent.ts:1788](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L1788)
 
 ___
 
@@ -356,7 +356,7 @@ console.log("Connected!");
 
 #### Defined in
 
-[core/AiAgent.ts:1804](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L1804)
+[core/AiAgent.ts:1809](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L1809)
 
 ___
 
@@ -395,7 +395,7 @@ await agent.disconnect({ skipGracefulDisconnect: true });
 
 #### Defined in
 
-[core/AiAgent.ts:1866](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L1866)
+[core/AiAgent.ts:1871](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L1871)
 
 ___
 
@@ -434,7 +434,7 @@ agent.on('portalsAvailable', async (e) => {
 
 #### Defined in
 
-[core/AiAgent.ts:1923](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L1923)
+[core/AiAgent.ts:1928](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L1928)
 
 ___
 
@@ -474,7 +474,7 @@ agent.on('agentsAvailable', async (e) => {
 
 #### Defined in
 
-[core/AiAgent.ts:1947](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L1947)
+[core/AiAgent.ts:1952](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L1952)
 
 ___
 
@@ -513,7 +513,7 @@ agent.on('profilesAvailable', async (e) => {
 
 #### Defined in
 
-[core/AiAgent.ts:1970](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L1970)
+[core/AiAgent.ts:1975](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L1975)
 
 ___
 
@@ -538,7 +538,7 @@ const userId = initParams.userid;
 
 #### Defined in
 
-[core/AiAgent.ts:1988](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L1988)
+[core/AiAgent.ts:1993](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L1993)
 
 ___
 
@@ -595,7 +595,7 @@ await agent.restartPortalInitializer();
 
 #### Defined in
 
-[core/AiAgent.ts:2033](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2033)
+[core/AiAgent.ts:2038](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2038)
 
 ___
 
@@ -613,7 +613,7 @@ Use [restartPortalInitializer](AiAgent.md#restartportalinitializer) instead.
 
 #### Defined in
 
-[core/AiAgent.ts:2080](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2080)
+[core/AiAgent.ts:2085](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2085)
 
 ___
 
@@ -674,7 +674,7 @@ await agent.updateUserProfile(profiles[2]);
 
 #### Defined in
 
-[core/AiAgent.ts:2118](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2118)
+[core/AiAgent.ts:2123](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2123)
 
 ___
 
@@ -723,7 +723,7 @@ await agent.send("Hello again!");
 
 #### Defined in
 
-[core/AiAgent.ts:2199](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2199)
+[core/AiAgent.ts:2204](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2204)
 
 ___
 
@@ -754,7 +754,7 @@ agent.registerClientActionHandler(createPkceUserAuthHandler());
 
 #### Defined in
 
-[core/AiAgent.ts:2351](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2351)
+[core/AiAgent.ts:2356](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2356)
 
 ___
 
@@ -781,7 +781,7 @@ How the action ended. The server has already been told.
 
 #### Defined in
 
-[core/AiAgent.ts:2364](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2364)
+[core/AiAgent.ts:2369](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2369)
 
 ___
 
@@ -804,7 +804,7 @@ whatever the action would have provided.
 
 #### Defined in
 
-[core/AiAgent.ts:2372](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2372)
+[core/AiAgent.ts:2377](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2377)
 
 ___
 
@@ -825,7 +825,7 @@ for example through your own sign-out endpoint rather than [logout](AiAgent.md#l
 
 #### Defined in
 
-[core/AiAgent.ts:2384](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2384)
+[core/AiAgent.ts:2389](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2389)
 
 ___
 
@@ -855,7 +855,7 @@ Message ID
 
 #### Defined in
 
-[core/AiAgent.ts:2420](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2420)
+[core/AiAgent.ts:2425](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2425)
 
 ___
 
@@ -871,7 +871,7 @@ Get the current queue size
 
 #### Defined in
 
-[core/AiAgent.ts:2505](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2505)
+[core/AiAgent.ts:2510](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2510)
 
 ___
 
@@ -887,7 +887,7 @@ Clear the message queue
 
 #### Defined in
 
-[core/AiAgent.ts:2512](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2512)
+[core/AiAgent.ts:2517](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2517)
 
 ___
 
@@ -911,7 +911,7 @@ Array of transcript entries with Message objects
 
 #### Defined in
 
-[core/AiAgent.ts:2521](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2521)
+[core/AiAgent.ts:2526](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2526)
 
 ___
 
@@ -935,7 +935,7 @@ Array of plain objects representing transcript entries
 
 #### Defined in
 
-[core/AiAgent.ts:2530](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2530)
+[core/AiAgent.ts:2535](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2535)
 
 ___
 
@@ -953,7 +953,7 @@ Number of transcript entries
 
 #### Defined in
 
-[core/AiAgent.ts:2538](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2538)
+[core/AiAgent.ts:2543](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2543)
 
 ___
 
@@ -969,7 +969,7 @@ Clear all transcript entries
 
 #### Defined in
 
-[core/AiAgent.ts:2545](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2545)
+[core/AiAgent.ts:2550](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2550)
 
 ___
 
@@ -992,7 +992,7 @@ Masked call transcript entries when data masking is active
 
 #### Defined in
 
-[core/AiAgent.ts:2559](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2559)
+[core/AiAgent.ts:2564](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2564)
 
 ___
 
@@ -1012,7 +1012,7 @@ The caller info object, or null if not yet set
 
 #### Defined in
 
-[core/AiAgent.ts:2570](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2570)
+[core/AiAgent.ts:2575](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2575)
 
 ___
 
@@ -1031,7 +1031,7 @@ or could not be fetched.
 
 #### Defined in
 
-[core/AiAgent.ts:2580](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2580)
+[core/AiAgent.ts:2585](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2585)
 
 ___
 
@@ -1045,7 +1045,7 @@ ___
 
 #### Defined in
 
-[core/AiAgent.ts:2584](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2584)
+[core/AiAgent.ts:2589](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2589)
 
 ___
 
@@ -1061,7 +1061,7 @@ Clear all call transcript entries.
 
 #### Defined in
 
-[core/AiAgent.ts:2591](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2591)
+[core/AiAgent.ts:2596](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2596)
 
 ___
 
@@ -1080,7 +1080,7 @@ The stored context object or null if no context is stored
 
 #### Defined in
 
-[core/AiAgent.ts:2670](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2670)
+[core/AiAgent.ts:2675](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2675)
 
 ___
 
@@ -1097,7 +1097,7 @@ Clears any previously stored context from the cache
 
 #### Defined in
 
-[core/AiAgent.ts:2683](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2683)
+[core/AiAgent.ts:2688](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2688)
 
 ___
 
@@ -1136,7 +1136,7 @@ await agent.setContext({ userId: "123", plan: "premium" }, { sendImmediately: tr
 
 #### Defined in
 
-[core/AiAgent.ts:2707](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2707)
+[core/AiAgent.ts:2712](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2712)
 
 ___
 
@@ -1160,7 +1160,7 @@ agent.resetContext();
 
 #### Defined in
 
-[core/AiAgent.ts:2730](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2730)
+[core/AiAgent.ts:2735](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2735)
 
 ___
 
@@ -1177,7 +1177,7 @@ Allows adding custom handlers
 
 #### Defined in
 
-[core/AiAgent.ts:3127](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L3127)
+[core/AiAgent.ts:3132](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L3132)
 
 ___
 
@@ -1208,7 +1208,7 @@ if (token) {
 
 #### Defined in
 
-[core/AiAgent.ts:3147](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L3147)
+[core/AiAgent.ts:3152](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L3152)
 
 ___
 
@@ -1236,7 +1236,7 @@ await agent.logout();
 
 #### Defined in
 
-[core/AiAgent.ts:3178](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L3178)
+[core/AiAgent.ts:3183](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L3183)
 
 ___
 
@@ -1272,7 +1272,7 @@ agent.on('tokenExpiring', async (event) => {
 
 #### Defined in
 
-[core/AiAgent.ts:3201](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L3201)
+[core/AiAgent.ts:3206](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L3206)
 
 ___
 
@@ -1312,7 +1312,7 @@ if (agent.isConnected()) {
 
 #### Defined in
 
-[core/AiAgent.ts:3229](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L3229)
+[core/AiAgent.ts:3234](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L3234)
 
 ___
 

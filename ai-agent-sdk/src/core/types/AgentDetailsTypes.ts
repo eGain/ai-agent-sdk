@@ -25,9 +25,14 @@ export interface AgentAuthDetails {
 /**
  * Default OAuth resource scopes when neither the embed nor the platform supplies any.
  * @param userType - 'customer' adds `core.customermgr.read`
+ * @param authenticated - PKCE and other user-login flows use `knowledge.portalmgr.manage`; anonymous uses `read`
  */
-export function buildDefaultAuthScopes(userType?: 'agent' | 'customer'): string[] {
-  const scopes = ['knowledge.portalmgr.manage', 'core.aiservices.read'];
+export function buildDefaultAuthScopes(
+  userType?: 'agent' | 'customer',
+  authenticated = false,
+): string[] {
+  const portalScope = authenticated ? 'knowledge.portalmgr.manage' : 'knowledge.portalmgr.read';
+  const scopes = [portalScope, 'core.aiservices.read'];
   if (userType === 'customer') {
     scopes.push('core.customermgr.read');
   }
