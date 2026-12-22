@@ -1,4 +1,4 @@
-[@egain/ai-agent-sdk API Reference - v0.6.1](../README.md) / AiAgent
+[@egain/ai-agent-sdk API Reference - v0.7.0](../README.md) / AiAgent
 
 # Class: AiAgent
 
@@ -835,7 +835,7 @@ ___
 
 Send a message to the agent
 Messages are queued if offline and automatically sent when connected
-Context messages are automatically stored in cache for use on reconnection
+Context messages are stored in memory for use on reconnection within this instance
 
 #### Parameters
 
@@ -1069,8 +1069,8 @@ ___
 
 ▸ **getContext**(): ``null`` \| `object`
 
-Get the stored context for this agent
-Returns the context object that was previously sent via a context message
+Get the stored context for this agent instance.
+Returns the context object that was previously set via setContext or a context message.
 
 #### Returns
 
@@ -1080,7 +1080,7 @@ The stored context object or null if no context is stored
 
 #### Defined in
 
-[core/AiAgent.ts:2675](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2675)
+[core/AiAgent.ts:2663](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2663)
 
 ___
 
@@ -1088,8 +1088,7 @@ ___
 
 ▸ **removeContext**(): `void`
 
-Remove the stored context for this agent
-Clears any previously stored context from the cache
+Remove the stored context for this agent instance.
 
 #### Returns
 
@@ -1097,7 +1096,7 @@ Clears any previously stored context from the cache
 
 #### Defined in
 
-[core/AiAgent.ts:2688](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2688)
+[core/AiAgent.ts:2673](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2673)
 
 ___
 
@@ -1106,7 +1105,7 @@ ___
 ▸ **setContext**(`context`, `options?`): `Promise`\<`void`\>
 
 Set context for this agent
-Merges the context into the cache and optionally sends only changed values to the agent immediately
+Merges into in-memory state and optionally sends only changed values to the agent immediately
 
 #### Parameters
 
@@ -1136,7 +1135,7 @@ await agent.setContext({ userId: "123", plan: "premium" }, { sendImmediately: tr
 
 #### Defined in
 
-[core/AiAgent.ts:2712](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2712)
+[core/AiAgent.ts:2696](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2696)
 
 ___
 
@@ -1144,8 +1143,7 @@ ___
 
 ▸ **resetContext**(): `void`
 
-Reset (clear) the context for this agent
-Removes any stored context from the cache
+Reset (clear) the context for this agent instance.
 This is an alias for removeContext() with additional logging
 
 #### Returns
@@ -1160,7 +1158,7 @@ agent.resetContext();
 
 #### Defined in
 
-[core/AiAgent.ts:2735](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2735)
+[core/AiAgent.ts:2718](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L2718)
 
 ___
 
@@ -1177,7 +1175,7 @@ Allows adding custom handlers
 
 #### Defined in
 
-[core/AiAgent.ts:3132](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L3132)
+[core/AiAgent.ts:3115](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L3115)
 
 ___
 
@@ -1208,7 +1206,7 @@ if (token) {
 
 #### Defined in
 
-[core/AiAgent.ts:3152](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L3152)
+[core/AiAgent.ts:3135](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L3135)
 
 ___
 
@@ -1236,7 +1234,7 @@ await agent.logout();
 
 #### Defined in
 
-[core/AiAgent.ts:3183](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L3183)
+[core/AiAgent.ts:3166](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L3166)
 
 ___
 
@@ -1272,7 +1270,7 @@ agent.on('tokenExpiring', async (event) => {
 
 #### Defined in
 
-[core/AiAgent.ts:3206](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L3206)
+[core/AiAgent.ts:3189](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L3189)
 
 ___
 
@@ -1312,7 +1310,7 @@ if (agent.isConnected()) {
 
 #### Defined in
 
-[core/AiAgent.ts:3234](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L3234)
+[core/AiAgent.ts:3217](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/AiAgent.ts#L3217)
 
 ___
 

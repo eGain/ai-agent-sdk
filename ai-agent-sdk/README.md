@@ -2,7 +2,7 @@
 
 TypeScript-first SDK for eGain's AI Agent platform with WebSocket communication, automatic reconnection, and comprehensive message handling.
 
-**Current release:** v0.6.1
+**Current release:** v0.7.0
 
 [![npm version](https://img.shields.io/npm/v/@egain/ai-agent-sdk.svg)](https://www.npmjs.com/package/@egain/ai-agent-sdk)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-blue.svg)](https://www.typescriptlang.org/)
@@ -15,7 +15,7 @@ TypeScript-first SDK for eGain's AI Agent platform with WebSocket communication,
 - 🔐 **Multiple Auth Strategies** - Pre-Auth, Anonymous, PKCE, Client Credentials
 - 🎯 **Type-Safe Events** - Full TypeScript support with strongly-typed events
 - 📝 **Transcript Management** - Built-in conversation history with filtering
-- 🧠 **Context Persistence** - Automatic caching and restoration on reconnect
+- 🧠 **In-memory user context** - `setContext()` / `getContext()` on the current `AiAgent` instance; survives reconnect on the same instance, not browser reload (pass `initialize({ context })` again)
 - 🛡️ **Error Handling** - Comprehensive typed errors that protect your app
 - 🌐 **Universal** - Works in Browser and Node.js
 - 🏢 **Portal initialization** - Contact center REST pipeline (portals, agents, profiles) before WebSocket `connect()`
@@ -207,7 +207,7 @@ import {
   createEscalationMessage
 } from "@egain/ai-agent-sdk";
 
-// Send context (auto-cached for reconnect)
+// Send context (stored in memory on this agent; same instance reconnect uses sendStoredContext)
 await agent.send(
   createContextMessage({
     context: { userId: "123", language: "en" }
@@ -299,8 +299,8 @@ See [usage-examples](https://github.com/egain/ai-agent-sdk/tree/master/ai-agent-
 | `getState()`                                    | Get connection state                                                                                 |
 | `isConnected()`                                 | Check if connected                                                                                   |
 | `getTranscript(options?)`                       | Get conversation transcript                                                                          |
-| `getContext()`                                  | Get stored context                                                                                   |
-| `removeContext()`                               | Remove stored context                                                                                |
+| `getContext()`                                  | Get in-memory context for this agent instance                                                        |
+| `removeContext()`                               | Clear in-memory context for this agent instance                                                      |
 | `updateAccessToken(token)`                      | Update auth token                                                                                    |
 | `selectPortal(portal)`                          | CC: continue after `portalsAvailable`                                                                |
 | `selectAgent(agent)`                            | CC Flow B: continue after `agentsAvailable`                                                          |

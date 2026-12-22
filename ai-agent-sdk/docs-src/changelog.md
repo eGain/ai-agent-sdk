@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-21
+
+### Breaking Changes
+
+- **User context storage** — `setContext()` / `getContext()` / context messages keep user context **in memory on the current `AiAgent` instance only**. Context is no longer written to `sessionStorage` / `localStorage` under `egain_aiagent_context_*`. Pipeline profile list caching (`eg_profiles_*`) is unchanged. Integrators must pass `initialize({ context })` again after `new AiAgent()` or a full page reload (hosts such as cc-widget may persist injected context separately).
+
 ## [0.6.1] - 2026-12-15
 
 ### Changed

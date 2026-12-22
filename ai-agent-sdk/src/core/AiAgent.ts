@@ -478,8 +478,6 @@ export interface AgentEvents {
  */
 export const SESSION_REPLACED_ERROR_CODE = '409-001';
 
-const CONTEXT_CACHE_KEY_PREFIX = 'egain_aiagent_context_';
-
 /** Session-scoped cache key prefix for profile list (restart reuse). Suffix: agentId_portalId. */
 const PIPELINE_PROFILES_CACHE_KEY_PREFIX = 'eg_profiles_';
 
@@ -513,7 +511,7 @@ function isUsableSessionId(sessionId: unknown): sessionId is string | number {
  * - Message queuing when offline
  * - Event-driven communication
  * - Transcript management
- * - Context persistence
+ * - In-memory user context for the current instance (reconnect / diff only; not persisted)
  *
  * **Initialization flows**
  *
@@ -604,6 +602,8 @@ export class AiAgent extends EventEmitter<AgentEvents> {
   private sessionId?: any;
   private transcript!: Transcript;
   private contextCacheAdapter: CacheAdapter;
+  /** User context for this instance only (not session/local storage). */
+  private agentContextMemory: Record<string, unknown> = {};
   public logger: Logger;
   private resolvedAgentId: string;
   private portalInitializer?: PortalInitializer;
@@ -2414,7 +2414,7 @@ export class AiAgent extends EventEmitter<AgentEvents> {
   /**
    * Send a message to the agent
    * Messages are queued if offline and automatically sent when connected
-   * Context messages are automatically stored in cache for use on reconnection
+   * Context messages are stored in memory for use on reconnection within this instance
    * @param data - Message data (can be a Message instance, plain object, or string)
    * @param options - Optional message options
    * @param options.id - Optional message ID
@@ -2598,14 +2598,6 @@ export class AiAgent extends EventEmitter<AgentEvents> {
   }
 
   /**
-   * Get the context cache key for this agent
-   * @returns The cache key for storing context
-   */
-  private getContextCacheKey(): string {
-    return `${CONTEXT_CACHE_KEY_PREFIX}${this.resolvedAgentId}`;
-  }
-
-  /**
    * Cache key for persisted profile list (pipeline restart).
    * Includes portalId so switching portals doesn't serve stale profiles.
    */
@@ -2654,46 +2646,38 @@ export class AiAgent extends EventEmitter<AgentEvents> {
   }
 
   /**
-   * Store context in cache
+   * Merge context into in-memory state for this agent instance.
    * @param context - The context object to store
    */
   private storeContext(context: object): void {
-    const cacheKey = this.getContextCacheKey();
-    const mergedContext = { ...(this.getContext() ?? {}), ...context };
-    this.contextCacheAdapter.set(cacheKey, {
-      value: mergedContext,
-      timestamp: Date.now(),
-    });
-    this.logger.debug('Context stored in cache', { agentId: this.resolvedAgentId, context: mergedContext });
+    const mergedContext = { ...this.agentContextMemory, ...(context as Record<string, unknown>) };
+    this.agentContextMemory = mergedContext;
+    this.logger.debug('Context stored in memory', { agentId: this.resolvedAgentId, context: mergedContext });
   }
 
   /**
-   * Get the stored context for this agent
-   * Returns the context object that was previously sent via a context message
+   * Get the stored context for this agent instance.
+   * Returns the context object that was previously set via setContext or a context message.
    * @returns The stored context object or null if no context is stored
    */
   getContext(): object | null {
-    const cacheKey = this.getContextCacheKey();
-    const entry = this.contextCacheAdapter.get<object>(cacheKey);
-    if (!entry) {
+    if (Object.keys(this.agentContextMemory).length === 0) {
       return null;
     }
-    return entry.value;
+    return { ...this.agentContextMemory };
   }
 
   /**
-   * Remove the stored context for this agent
-   * Clears any previously stored context from the cache
+   * Remove the stored context for this agent instance.
    */
   removeContext(): void {
-    const cacheKey = this.getContextCacheKey();
-    this.contextCacheAdapter.delete(cacheKey);
-    this.logger.debug('Context removed from cache', { agentId: this.resolvedAgentId });
+    this.agentContextMemory = {};
+    this.logger.debug('Context removed from memory', { agentId: this.resolvedAgentId });
   }
 
   /**
    * Set context for this agent
-   * Merges the context into the cache and optionally sends only changed values to the agent immediately
+   * Merges into in-memory state and optionally sends only changed values to the agent immediately
    * @param context - The context object to set
    * @param options - Optional settings
    * @param options.sendImmediately - If true, sends the context to the agent right away (default: false)
@@ -2723,8 +2707,7 @@ export class AiAgent extends EventEmitter<AgentEvents> {
   }
 
   /**
-   * Reset (clear) the context for this agent
-   * Removes any stored context from the cache
+   * Reset (clear) the context for this agent instance.
    * This is an alias for removeContext() with additional logging
    * 
    * @example

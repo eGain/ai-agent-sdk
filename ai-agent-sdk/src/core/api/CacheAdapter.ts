@@ -85,7 +85,7 @@
  * 
  * - **Deployment Info**: API domain configuration
  * - **Agent Details**: Agent profile and settings
- * - **Context Data**: User context for reconnection
+ * - **Pipeline profile lists** (`eg_profiles_*` on `AiAgent`); user context is in-memory on the agent instance only
  * - **Anonymous Auth Tokens**: For session continuity
  * 
  * @module Caching

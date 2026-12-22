@@ -3193,6 +3193,29 @@ describe('AiAgent', () => {
     });
   });
 
+  describe('user context memory', () => {
+    it('keeps setContext in instance memory only, not contextCacheAdapter', async () => {
+      const agent = new AiAgent({
+        id: mockAgentId,
+        endpoint: mockEndpoint,
+        cache: { storageType: 'session' },
+        autoConnect: false,
+      });
+      const adapterSet = vi.spyOn((agent as any).contextCacheAdapter, 'set');
+
+      await agent.setContext({ accountTier: { value: 'gold' } });
+
+      expect(agent.getContext()).toEqual({ accountTier: { value: 'gold' } });
+      const legacyContextCacheWrites = adapterSet.mock.calls.filter(([key]) =>
+        String(key).startsWith('egain_aiagent_context_'),
+      );
+      expect(legacyContextCacheWrites).toHaveLength(0);
+
+      agent.removeContext();
+      expect(agent.getContext()).toBeNull();
+    });
+  });
+
   describe('platform connector routing', () => {
     const deploymentInfo = {
       aiAgentDomain: 'test.example.com',
