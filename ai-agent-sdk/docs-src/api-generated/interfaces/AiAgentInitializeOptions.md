@@ -1,4 +1,4 @@
-[@egain/ai-agent-sdk API Reference - v0.7.0](../README.md) / AiAgentInitializeOptions
+[@egain/ai-agent-sdk API Reference - v0.7.1](../README.md) / AiAgentInitializeOptions
 
 # Interface: AiAgentInitializeOptions
 

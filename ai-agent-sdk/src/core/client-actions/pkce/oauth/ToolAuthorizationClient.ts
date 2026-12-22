@@ -22,6 +22,7 @@ export interface OidcClientLike {
   }>;
   useRefreshToken(args: {
     state: { refresh_token: string; session_state?: string | null; scope?: string; profile?: unknown };
+    extraTokenParams?: Record<string, unknown>;
   }): Promise<{ access_token: string; refresh_token?: string; expires_at?: number }>;
 }
 
@@ -133,6 +134,9 @@ export class ToolAuthorizationClient {
       try {
         const response = await this.createOidcClient(request).useRefreshToken({
           state: { refresh_token: stored.refreshToken as string, scope: request.scopes },
+          // The library's refresh does not read `extraTokenParams` from its settings, so the
+          // resource the authorize and code exchange carried is passed here. Omitted when unset.
+          ...(request.resource ? { extraTokenParams: { resource: request.resource } } : {}),
         });
         // Many providers (Google among them) do not rotate the refresh token, and send none back.
         this.store(request, response, generation, stored.refreshToken);

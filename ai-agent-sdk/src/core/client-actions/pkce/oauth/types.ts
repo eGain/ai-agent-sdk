@@ -23,6 +23,11 @@ export interface ToolAuthorizationRequest {
   serviceName: string;
   /** What the agent is trying to do, for the card's subtitle. */
   toolPurpose: string;
+  /**
+   * RFC 8707 resource indicator (an MCP server's URL), sent on the authorize, token and refresh
+   * requests when set. Absent for custom tools, workflow API nodes and credentials that do not opt in.
+   */
+  resource?: string;
 }
 
 /** Why an authorization did not produce a token. Reported as-is so the UI can vary its copy. */
@@ -46,13 +51,14 @@ export type ToolAuthorizationResult =
 
 /**
  * What a cached token was issued for: the credential, the provider app and endpoints that issued
- * it, and its scopes. A credential edited in Studio to change any of them must miss the cache --
- * a token from the old app is rejected by the new one's API, and no sign-in card would appear to
- * fix it.
+ * it, its scopes, and the resource it was issued for when there is one. A credential edited in
+ * Studio to change any of them must miss the cache -- a token from the old app is rejected by the
+ * new one's API, and no sign-in card would appear to fix it. Likewise a token issued for one MCP
+ * server must not be handed to another server that shares the credential.
  */
 export type ToolTokenSource = Pick<
   ToolAuthorizationRequest,
-  'credentialId' | 'clientId' | 'tokenUrl' | 'authorizationUrl' | 'scopes'
+  'credentialId' | 'clientId' | 'tokenUrl' | 'authorizationUrl' | 'scopes' | 'resource'
 >;
 
 /** A cached token for one {@link ToolTokenSource}, as held in sessionStorage. */

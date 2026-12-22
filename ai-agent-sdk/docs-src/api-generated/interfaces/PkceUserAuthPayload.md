@@ -1,4 +1,4 @@
-[@egain/ai-agent-sdk API Reference - v0.7.0](../README.md) / PkceUserAuthPayload
+[@egain/ai-agent-sdk API Reference - v0.7.1](../README.md) / PkceUserAuthPayload
 
 # Interface: PkceUserAuthPayload
 
@@ -17,6 +17,7 @@ against the provider's endpoints. Every field is public -- a PKCE client has no 
 - [scopes](PkceUserAuthPayload.md#scopes)
 - [serviceName](PkceUserAuthPayload.md#servicename)
 - [toolPurpose](PkceUserAuthPayload.md#toolpurpose)
+- [resource](PkceUserAuthPayload.md#resource)
 
 ## Properties
 
@@ -103,3 +104,16 @@ What the agent is trying to do, for the card ("so I can look up your booking").
 #### Defined in
 
 [core/client-actions/pkce/PkceUserAuthHandler.ts:26](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/client-actions/pkce/PkceUserAuthHandler.ts#L26)
+
+___
+
+### resource
+
+• `Optional` **resource**: `string`
+
+RFC 8707 resource indicator: the MCP server's URL, sent on the authorize, token and refresh
+requests so the token is issued for that server. Absent unless the credential opts in.
+
+#### Defined in
+
+[core/client-actions/pkce/PkceUserAuthHandler.ts:31](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/client-actions/pkce/PkceUserAuthHandler.ts#L31)

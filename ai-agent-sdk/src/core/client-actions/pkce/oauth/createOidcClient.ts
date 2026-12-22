@@ -100,7 +100,21 @@ export function makeOidcClientFactory(OidcClient: OidcClientConstructor) {
         authorization_endpoint: request.authorizationUrl,
         token_endpoint: request.tokenUrl,
       },
+      ...resourceSettings(request.resource),
     });
+}
+
+/**
+ * The settings that carry an RFC 8707 resource indicator, or none at all when there is no resource
+ * (so the requests stay exactly as they were before resources existed).
+ *
+ * The library puts `resource` on the authorize URL only. The code exchange carries the sign-in
+ * state's `extraTokenParams`, which `createSigninRequest` copies from these settings, so the token
+ * request gets it from there. The refresh request does not read settings at all: its caller passes
+ * the resource itself (`ToolAuthorizationClient`). Each request carries it exactly once.
+ */
+function resourceSettings(resource: string | undefined): Record<string, unknown> {
+  return resource ? { resource, extraTokenParams: { resource } } : {};
 }
 
 function originOf(url: string): string {

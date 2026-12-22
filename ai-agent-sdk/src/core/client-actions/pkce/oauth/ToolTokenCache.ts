@@ -32,18 +32,22 @@ export class ToolTokenCache {
    * The storage key for `source`. Every field of it is in the key: a credential edited in Studio to
    * request more permissions must not be satisfied by a narrower token issued before the change, nor
    * one repointed at another provider app by a token that app never issued. Scope order does not
-   * count. Public so a refresh in flight can be shared under exactly the same identity.
+   * count. The resource is appended only when set, so keys for sources without one are unchanged
+   * and tokens cached before resources existed still hit. Public so a refresh in flight can be
+   * shared under exactly the same identity.
    */
   static keyFor(source: ToolTokenSource): string {
     const normalizedScopes = source.scopes.trim().split(/\s+/).filter(Boolean).sort().join(' ');
-    // JSON rather than a separator: URLs and client ids may contain any separator we would pick.
-    return `${ToolTokenCache.PREFIX}${JSON.stringify([
+    const parts = [
       source.credentialId,
       source.clientId,
       source.tokenUrl,
       source.authorizationUrl,
       normalizedScopes,
-    ])}`;
+    ];
+    if (source.resource) parts.push(source.resource);
+    // JSON rather than a separator: URLs and client ids may contain any separator we would pick.
+    return `${ToolTokenCache.PREFIX}${JSON.stringify(parts)}`;
   }
 
   /**

@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-22
+
+### Added
+
+- **RFC 8707 resource indicator for MCP tool sign-in** — `pkce_user_auth` client actions may include optional `resource` (the MCP server URL). When it is a non-empty `https:` URL, the SDK sends it on authorize, token exchange and refresh via `createPkceUserAuthHandler()`, so the provider can issue a token bound to that MCP server. Custom API / workflow credentials without `resource` behave as in 0.4.x.
+
+### Changed
+
+- **`ToolTokenCache`** — cache keys and refresh paths include `resource`, so two MCP servers that share one Studio credential never reuse each other's tokens; editing a credential's endpoints, scopes or resource invalidates stale cache entries as before.
+
+### Documentation
+
+- README — current release `v0.7.1`, client actions / MCP sign-in feature note, and link to the Client Actions guide.
+
 ## [0.7.0] - 2026-12-21
 
 ### Breaking Changes

@@ -2,7 +2,7 @@
 
 TypeScript-first SDK for eGain's AI Agent platform with WebSocket communication, automatic reconnection, and comprehensive message handling.
 
-**Current release:** v0.7.0
+**Current release:** v0.7.1
 
 [![npm version](https://img.shields.io/npm/v/@egain/ai-agent-sdk.svg)](https://www.npmjs.com/package/@egain/ai-agent-sdk)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-blue.svg)](https://www.typescriptlang.org/)
@@ -21,6 +21,7 @@ TypeScript-first SDK for eGain's AI Agent platform with WebSocket communication,
 - 🏢 **Portal initialization** - Contact center REST pipeline (portals, agents, profiles) before WebSocket `connect()`
 - 🔌 **Platform connectors** - Legacy CC connector scripts (`HookContract` / `PlatformComponentService`) or agent-assist via `@egain/connector-client-sdk` when `platform` and `integrationId` are in `initParams`
 - 🎭 **Data masking** - Department chat patterns when enabled in agent config; masks outbound customer messages and `maskContent()` for UI/escalation
+- 🔑 **Client actions** - Mid-chat PKCE sign-in for tools (`pkce_user_auth`); supports RFC 8707 `resource` for MCP server tokens (see [Client Actions](https://egain.github.io/ai-agent-sdk/guide/client-actions.html))
 
 ## Installation
 
@@ -109,6 +110,7 @@ Published docs and TypeDoc on the site below describe the **current release** (v
 | [Portal initialization](https://egain.github.io/ai-agent-sdk/guide/portal-initialization.html) | CC portal / agent / profile pipeline                                      |
 | [Platform connectors](https://egain.github.io/ai-agent-sdk/guide/platform-connectors.html)     | Connector scripts and `HookContract`                                      |
 | [Message Flow](https://egain.github.io/ai-agent-sdk/guide/message-flow.html)                   | Sending/receiving messages                                                |
+| [Client Actions](https://egain.github.io/ai-agent-sdk/guide/client-actions.html)             | Mid-chat tool sign-in (`pkce_user_auth`, MCP `resource`)                  |
 | [API Reference](https://egain.github.io/ai-agent-sdk/api-generated/README.html)                | TypeDoc: classes, interfaces, and methods                                 |
 | [Types](https://egain.github.io/ai-agent-sdk/api-generated/README.html)                        | `Portal`, `UserProfile`, `AgentListItem`, API options (see TypeDoc index) |
 

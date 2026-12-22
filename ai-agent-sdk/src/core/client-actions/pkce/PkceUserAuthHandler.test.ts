@@ -96,6 +96,45 @@ describe('createPkceUserAuthHandler', () => {
     });
   });
 
+  describe('parse: resource', () => {
+    it('keeps a resource that is an absolute https: URL', () => {
+      expect(handler().parse({ ...PAYLOAD, resource: 'https://mcp.acme.com/mcp' })).toEqual({
+        ...PAYLOAD,
+        resource: 'https://mcp.acme.com/mcp',
+      });
+    });
+
+    it('treats a missing, null or empty resource as not set', () => {
+      for (const resource of [undefined, null, '']) {
+        const parsed = handler().parse({ ...PAYLOAD, resource });
+        expect(parsed).toEqual(PAYLOAD);
+        expect(parsed).not.toHaveProperty('resource');
+      }
+    });
+
+    it('refuses a resource that is not an absolute https: URL, like the endpoints', () => {
+      for (const resource of ['javascript:alert(1)', 'http://mcp.acme.com/mcp', '/mcp', 'not a url', 42, {}]) {
+        expect(handler().parse({ ...PAYLOAD, resource })).toBeNull();
+      }
+    });
+
+    it('hands the resource to the sign-in', async () => {
+      const seen: unknown[] = [];
+      const h = createPkceUserAuthHandler({
+        oidcClient: function FakeOidcClient(settings: Record<string, unknown>) {
+          seen.push(settings.resource);
+          return oidc;
+        } as never,
+      });
+      const payload = h.parse({ ...PAYLOAD, resource: 'https://mcp.acme.com/mcp' }) as PkceUserAuthPayload;
+
+      deliverCallback();
+      await h.perform(payload, context());
+
+      expect(seen).toEqual(['https://mcp.acme.com/mcp']);
+    });
+  });
+
   describe('without the person', () => {
     it('finishes from a token cached by an earlier sign-in', async () => {
       new ToolTokenCache().set(PAYLOAD, {

@@ -1,6 +1,6 @@
 @egain/ai-agent-sdk API Reference
 
-# @egain/ai-agent-sdk API Reference - v0.7.0
+# @egain/ai-agent-sdk API Reference - v0.7.1
 
 # @egain/ai-agent-sdk
 
@@ -647,7 +647,7 @@ stored refresh token can renew, finishes the action before any card waits for a 
 
 #### Defined in
 
-[core/client-actions/pkce/PkceUserAuthHandler.ts:78](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/client-actions/pkce/PkceUserAuthHandler.ts#L78)
+[core/client-actions/pkce/PkceUserAuthHandler.ts:83](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/client-actions/pkce/PkceUserAuthHandler.ts#L83)
 
 ___
 

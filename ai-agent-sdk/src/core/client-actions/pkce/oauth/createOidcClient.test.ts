@@ -66,6 +66,21 @@ describe('makeOidcClientFactory', () => {
   it('uses the redirect uri the credential was registered with', () => {
     expect(capture().redirect_uri).toBe('https://tenant1.egain.cloud/oauth/callback');
   });
+
+  it('carries a resource for the authorize request and the code exchange when set', () => {
+    // `resource` goes on the authorize URL only; the code exchange reads `extraTokenParams`.
+    const settings = capture({ ...REQUEST, resource: 'https://mcp.acme.com/mcp' });
+
+    expect(settings.resource).toBe('https://mcp.acme.com/mcp');
+    expect(settings.extraTokenParams).toEqual({ resource: 'https://mcp.acme.com/mcp' });
+  });
+
+  it('adds no resource settings when there is none', () => {
+    const settings = capture();
+
+    expect(settings).not.toHaveProperty('resource');
+    expect(settings).not.toHaveProperty('extraTokenParams');
+  });
 });
 
 describe('where a sign-in attempt keeps its state', () => {

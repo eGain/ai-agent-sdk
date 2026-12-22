@@ -24,6 +24,11 @@ export interface PkceUserAuthPayload {
   serviceName: string;
   /** What the agent is trying to do, for the card ("so I can look up your booking"). */
   toolPurpose: string;
+  /**
+   * RFC 8707 resource indicator: the MCP server's URL, sent on the authorize, token and refresh
+   * requests so the token is issued for that server. Absent unless the credential opts in.
+   */
+  resource?: string;
 }
 
 export interface PkceUserAuthHandlerOptions {
@@ -121,7 +126,18 @@ export function createPkceUserAuthHandler(
         toolPurpose: text(raw.toolPurpose),
       };
       // Without any of these, or with an endpoint that is not https:, there is no authorization to run.
-      return parsed.authorizationUrl && parsed.tokenUrl && parsed.clientId && parsed.redirectUri ? parsed : null;
+      if (!(parsed.authorizationUrl && parsed.tokenUrl && parsed.clientId && parsed.redirectUri)) {
+        return null;
+      }
+      // Optional: missing, null and '' all mean "not set", and leave the payload exactly as before.
+      // Anything else must be an https: URL like the endpoints; one that is not is refused rather
+      // than dropped, since signing in without it yields a token the server would reject.
+      if (raw.resource !== undefined && raw.resource !== null && raw.resource !== '') {
+        const resource = httpsUrl(raw.resource);
+        if (!resource) return null;
+        parsed.resource = resource;
+      }
+      return parsed;
     },
 
     async tryWithoutUser(payload, context) {

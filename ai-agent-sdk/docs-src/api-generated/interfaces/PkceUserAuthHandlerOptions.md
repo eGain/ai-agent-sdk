@@ -1,4 +1,4 @@
-[@egain/ai-agent-sdk API Reference - v0.7.0](../README.md) / PkceUserAuthHandlerOptions
+[@egain/ai-agent-sdk API Reference - v0.7.1](../README.md) / PkceUserAuthHandlerOptions
 
 # Interface: PkceUserAuthHandlerOptions
 
@@ -19,4 +19,4 @@ already loads the library can hand in its copy instead.
 
 #### Defined in
 
-[core/client-actions/pkce/PkceUserAuthHandler.ts:34](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/client-actions/pkce/PkceUserAuthHandler.ts#L34)
+[core/client-actions/pkce/PkceUserAuthHandler.ts:39](https://github.com/eGainDev/ai-agent/blob/master/ai-agent-sdk/src/core/client-actions/pkce/PkceUserAuthHandler.ts#L39)

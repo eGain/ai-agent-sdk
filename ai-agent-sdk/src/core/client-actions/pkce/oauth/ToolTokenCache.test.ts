@@ -74,6 +74,29 @@ describe('ToolTokenCache', () => {
     expect(cache.peek(SOURCE)?.refreshToken).toBe('refresh');
   });
 
+  it('keeps the key of a source without a resource exactly as it was', () => {
+    // Tokens cached before resources existed must still hit after the upgrade.
+    expect(ToolTokenCache.keyFor(SOURCE)).toBe(
+      'egain_aia_tool_pkce_auth:["cred-9","client-3x9k","https://login.acme.com/oauth/token","https://login.acme.com/authorize","openid"]',
+    );
+    expect(ToolTokenCache.keyFor({ ...SOURCE, resource: undefined })).toBe(ToolTokenCache.keyFor(SOURCE));
+    expect(ToolTokenCache.keyFor({ ...SOURCE, resource: '' })).toBe(ToolTokenCache.keyFor(SOURCE));
+  });
+
+  it('keeps two MCP servers sharing a credential apart', () => {
+    // A token issued for one server (its audience) is rejected by the other, and a cache hit would
+    // hide that behind no sign-in card.
+    const a = { ...SOURCE, resource: 'https://mcp-a.acme.com/mcp' };
+    const b = { ...SOURCE, resource: 'https://mcp-b.acme.com/mcp' };
+    cache.set(a, { accessToken: 'tok-a', expiresAt: Date.now() + HOUR, scopes: 'openid' });
+
+    expect(ToolTokenCache.keyFor(a)).not.toBe(ToolTokenCache.keyFor(b));
+    expect(ToolTokenCache.keyFor(a)).not.toBe(ToolTokenCache.keyFor(SOURCE));
+    expect(cache.get(a)?.accessToken).toBe('tok-a');
+    expect(cache.get(b)).toBeNull();
+    expect(cache.get(SOURCE)).toBeNull();
+  });
+
   it('keeps credentials apart', () => {
     store('openid');
     expect(cache.get({ ...SOURCE, credentialId: 'cred-other' })).toBeNull();

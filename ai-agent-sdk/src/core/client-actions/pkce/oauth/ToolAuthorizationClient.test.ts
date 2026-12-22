@@ -1,4 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { OidcClient } from 'oidc-client-ts';
+import { makeOidcClientFactory } from './createOidcClient';
 import { installFakeDom } from './test-dom';
 import { ToolAuthorizationClient, type OidcClientLike } from './ToolAuthorizationClient';
 import { ToolTokenCache } from './ToolTokenCache';
@@ -203,6 +205,41 @@ describe('ToolAuthorizationClient', () => {
     expect(second?.accessToken).toBe('REFRESHED:openid profile email');
   });
 
+  it('does not share a refresh between two MCP servers that share the credential', async () => {
+    // Each token was issued for its own server (its audience): sharing would hand the second
+    // server a token it rejects.
+    const other = { ...REQUEST, toolCallId: 'call-2', resource: 'https://mcp-b.acme.com/mcp' };
+    const first = { ...REQUEST, resource: 'https://mcp-a.acme.com/mcp' };
+    for (const request of [first, other]) {
+      cache.set(request, {
+        accessToken: 'STALE',
+        refreshToken: 'REFRESH',
+        expiresAt: Date.now() - 1000,
+        scopes: request.scopes,
+      });
+    }
+    const useRefreshToken = vi.fn(async (args: { extraTokenParams?: Record<string, unknown> }) => ({
+      access_token: `REFRESHED:${args.extraTokenParams?.resource}`,
+      expires_at: Math.floor(Date.now() / 1000) + 3600,
+    }));
+    const subject = client(fakeOidc({ useRefreshToken }));
+
+    const [a, b] = await Promise.all([subject.resolveSilently(first), subject.resolveSilently(other)]);
+
+    expect(useRefreshToken).toHaveBeenCalledTimes(2);
+    expect(a?.accessToken).toBe('REFRESHED:https://mcp-a.acme.com/mcp');
+    expect(b?.accessToken).toBe('REFRESHED:https://mcp-b.acme.com/mcp');
+  });
+
+  it('refreshes exactly as before when there is no resource', async () => {
+    cache.set(REQUEST, { accessToken: 'STALE', refreshToken: 'REFRESH', expiresAt: Date.now() - 1000, scopes: 'openid profile' });
+    const oidc = fakeOidc();
+
+    await client(oidc).resolveSilently(REQUEST);
+
+    expect(oidc.useRefreshToken).toHaveBeenCalledWith({ state: { refresh_token: 'REFRESH', scope: 'openid profile' } });
+  });
+
   it('asks again when the credential was repointed at another provider app', async () => {
     // The token from the old app would be sent without a card, and the new app's API would reject
     // it on every question until it expired.
@@ -392,5 +429,101 @@ describe('ToolAuthorizationClient popup gesture', () => {
     }).resolveSilently(REQUEST);
 
     expect(opens).toBe(0);
+  });
+});
+
+describe('resource indicator, through the real oidc-client-ts', () => {
+  // The library's own request building decides where `resource` lands, so these drive it for real
+  // with only the network and the popup stubbed: the authorize URL, the code exchange and the
+  // refresh must each carry it exactly once when set, and not at all otherwise.
+  const RESOURCE = 'https://mcp.acme.com/mcp';
+  // Plain OAuth 2.0 scopes: with `openid` the library would expect an ID token in the response.
+  const PLAIN = { ...REQUEST, scopes: 'read:bookings' };
+  let dom: ReturnType<typeof installFakeDom>;
+  let posts: URLSearchParams[];
+  let authorizeUrl: URL | undefined;
+
+  beforeEach(() => {
+    dom = installFakeDom();
+    posts = [];
+    authorizeUrl = undefined;
+    // Navigating the popup is the authorize request; answer it as the callback page would.
+    (dom.popup as unknown as { location: unknown }).location = {
+      set href(url: string) {
+        authorizeUrl = new URL(url);
+        const state = authorizeUrl.searchParams.get('state') as string;
+        setTimeout(
+          () =>
+            dom.window.post({
+              origin: 'https://tenant1.egain.cloud',
+              data: {
+                source: 'egain-tool-auth',
+                url: `https://tenant1.egain.cloud/oauth/callback?code=CODE&state=${encodeURIComponent(state)}`,
+                state,
+              },
+            }),
+          0,
+        );
+      },
+    };
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (_url: string, init: { body: URLSearchParams | string }) => {
+        posts.push(new URLSearchParams(init.body.toString()));
+        return new Response(
+          JSON.stringify({
+            access_token: `TOKEN-${posts.length}`,
+            refresh_token: 'REFRESH',
+            token_type: 'Bearer',
+            expires_in: 3600,
+          }),
+          { headers: { 'Content-Type': 'application/json' } },
+        );
+      }),
+    );
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    dom.restore();
+  });
+
+  const realClient = (cache = new ToolTokenCache()) =>
+    new ToolAuthorizationClient({
+      createOidcClient: makeOidcClientFactory(OidcClient as unknown as Parameters<typeof makeOidcClientFactory>[0]),
+      cache,
+      timeoutMs: 2000,
+    });
+
+  /** Sign in, then expire the cached token and resolve again so it is refreshed. */
+  const signInThenRefresh = async (request: ToolAuthorizationRequest) => {
+    const cache = new ToolTokenCache();
+    const subject = realClient(cache);
+    const signedIn = await subject.authorizeInteractive(request);
+    expect(signedIn).toEqual({ toolCallId: request.toolCallId, accessToken: 'TOKEN-1' });
+    const stored = cache.peek(request);
+    cache.set(request, { ...(stored as NonNullable<typeof stored>), expiresAt: Date.now() - 1000 });
+    const refreshed = await subject.resolveSilently(request);
+    expect(refreshed?.accessToken).toBe('TOKEN-2');
+    expect(posts).toHaveLength(2);
+    return { authorize: authorizeUrl as URL, exchange: posts[0], refresh: posts[1] };
+  };
+
+  it('is sent once on the authorize, code exchange and refresh requests when set', async () => {
+    const { authorize, exchange, refresh } = await signInThenRefresh({ ...PLAIN, resource: RESOURCE });
+
+    expect(authorize.searchParams.getAll('resource')).toEqual([RESOURCE]);
+    expect(exchange.get('grant_type')).toBe('authorization_code');
+    expect(exchange.getAll('resource')).toEqual([RESOURCE]);
+    expect(refresh.get('grant_type')).toBe('refresh_token');
+    expect(refresh.getAll('resource')).toEqual([RESOURCE]);
+  });
+
+  it('is on none of them when not set', async () => {
+    const { authorize, exchange, refresh } = await signInThenRefresh(PLAIN);
+
+    expect(authorize.searchParams.has('resource')).toBe(false);
+    expect([...exchange.keys()].sort()).toEqual(['code', 'code_verifier', 'grant_type', 'redirect_uri', 'client_id'].sort());
+    expect([...refresh.keys()].sort()).toEqual(['client_id', 'grant_type', 'refresh_token', 'scope']);
   });
 });
